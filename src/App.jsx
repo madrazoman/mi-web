@@ -1082,4 +1082,57 @@ function App() {
             <span className="inline-block w-2 h-2 bg-cyan-300 shadow-[0_0_10px_#00E5FF] shrink-0" />
             <h2 className="orb tracking-wider text-xs font-bold uppercase text-slate-100 whitespace-nowrap">Shipped &amp; in production</h2>
             {selectedProject && (
-              <span className="inline-block text-sm text-orange-200 bg-orange-400
+              <span className="inline-block text-sm text-orange-200 bg-orange-400/10 border border-orange-400/50 px-2.5 py-0.5 sm:max-w-[60ch] md:max-w-[85ch] lg:max-w-none truncate">
+                {selectedProject.title} · {selectedProject.tech}
+              </span>
+            )}
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="hidden md:inline text-xs text-slate-400 mr-2">Click a card to hold it · drag or scroll to spin</span>
+            <button
+              onClick={() => boostCarousel(-22)}
+              className="orb tracking-wider px-3 py-1 text-[11px] text-slate-200 border border-cyan-400/40 hover:bg-cyan-300/10 hover:text-cyan-200 transition whitespace-nowrap"
+              aria-label="Accelerate carousel backward"
+            >
+              ‹‹ REV
+            </button>
+            <button
+              onClick={() => setIsAutoMode(!isAutoMode)}
+              className={`orb tracking-wider px-3 py-1 text-[11px] font-bold transition whitespace-nowrap border ${
+                isAutoMode 
+                  ? 'bg-orange-400/20 text-orange-200 border-orange-400/70 shadow-[0_0_10px_rgba(255,154,31,0.4)]' 
+                  : 'text-slate-200 border-cyan-400/40 hover:bg-cyan-300/10 hover:text-cyan-200'
+              }`}
+              aria-label="Toggle Auto-Focus Mode"
+            >
+              AUTO
+            </button>
+            <button
+              onClick={() => boostCarousel(22)}
+              className="orb tracking-wider px-3 py-1 text-[11px] text-slate-200 border border-cyan-400/40 hover:bg-cyan-300/10 hover:text-cyan-200 transition whitespace-nowrap"
+              aria-label="Accelerate carousel forward"
+            >
+              FWD ››
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* ==================== 4. FOOTER / LEGAL ==================== */}
+      <footer className="relative z-20 bg-[#030811] py-1 sm:py-1.5 text-center border-t border-cyan-400/10 shrink-0">
+        <p className="text-[7px] sm:text-[9.5px] text-slate-400/75 max-w-6xl mx-auto px-2 sm:px-6 leading-none tracking-wide whitespace-nowrap overflow-hidden text-ellipsis">
+          <span className="sm:hidden">
+            All game titles, trademarks &amp; artwork belong to their respective owners.
+          </span>
+          <span className="hidden sm:inline">
+            All game titles, trade names, trademarks, artwork, and associated imagery are copyright material of their respective owners. All rights reserved.
+          </span>
+        </p>
+      </footer>
+
+    </div>
+  );
+}
+
+export default App;
