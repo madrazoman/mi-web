@@ -196,15 +196,12 @@ function App() {
       let nextScale = 1;
 
       if (w < 768 && h > w) {
-        // Mobile Portrait (intacto)
+        // Mobile Portrait
         nextScale = Math.min(Math.max(w / 360, 0.88), 1.12);
       } else if (h < 520 && w > h) {
         // Mobile Landscape
         nextScale = Math.min(Math.max(h / 760, 0.45), 0.75);
       } else {
-        // PC / Tablet / Monitores (1080p, 1440p, 4K):
-        // Respetamos tus escalas por ancho (w) Y limitamos por alto (h / 920)
-        // para que en 1080p el carrusel nunca aplaste el panel central.
         let widthScale = 1;
         if (w < 400) {
           widthScale = Math.min(Math.max(w / 1200, 0.3), 1.5);
@@ -255,7 +252,7 @@ function App() {
         cubeRef.current.style.transform = `rotateX(${p.rotX}deg) rotateY(${p.rotY}deg)`;
       }
 
-      // 2. Infinite carousel (3 sets: stay inside middle set [loop, 2*loop) to avoid 4K edge clamping)
+      // 2. Infinite carousel
       const el = carouselRef.current;
       if (el && el.children.length >= PROJECTS.length * 2) {
         const loop = el.children[PROJECTS.length].offsetLeft - el.children[0].offsetLeft;
@@ -729,15 +726,35 @@ function App() {
       <Analytics />
 
       {/* ==================== 1. TOP BAR ==================== */}
-      <header className="relative z-20 flex flex-wrap items-center justify-between gap-x-6 gap-y-0.5 px-4 sm:px-6 md:px-12 pt-2 sm:py-3 border-b border-cyan-400/25 bg-[#02050a]/85 backdrop-blur-md shrink-0">
-        <div className="flex items-center gap-3 min-w-0">
-          <div className="h-3 w-3 rotate-45 bg-cyan-300 shadow-[0_0_14px_#00E5FF] shrink-0" />
-          <span className="orb tracking-tight font-bold text-sm md:text-base text-white">
-            Carlos Madrazo, <span className="text-cyan-300">M.Sc.</span>
-          </span>
-          <span className="hidden xl:inline-block text-sm text-slate-300 px-3 py-0.5 border border-cyan-400/25">
-            Multi-Platform Developer
-          </span>
+      <header className="relative z-20 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 sm:px-6 md:px-12 pt-2 sm:py-3 border-b border-cyan-400/25 bg-[#02050a]/85 backdrop-blur-md shrink-0">
+        <div className="flex items-center justify-between w-full sm:w-auto gap-2 min-w-0">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="h-3 w-3 rotate-45 bg-cyan-300 shadow-[0_0_14px_#00E5FF] shrink-0" />
+            <span className="orb tracking-tight font-bold text-sm md:text-base text-white truncate">
+              Carlos Madrazo, <span className="text-cyan-300">M.Sc.</span>
+            </span>
+            <span className="hidden xl:inline-block text-sm text-slate-300 px-3 py-0.5 border border-cyan-400/25">
+              Multi-Platform Developer
+            </span>
+          </div>
+
+          {/* Mobile & Tablet Direct Contact Links (Always visible at top) */}
+          <div className="flex lg:hidden items-center gap-1.5 shrink-0 text-[11px]">
+            <a
+              href="https://linkedin.com/in/cmadrazo"
+              target="_blank"
+              rel="noreferrer"
+              className="px-2 py-1 text-slate-200 border border-cyan-400/40 hover:text-cyan-300 transition whitespace-nowrap"
+            >
+              in/cmadrazo ↗
+            </a>
+            <a
+              href="mailto:c.madrazo.pimienta@gmail.com"
+              className="px-2 py-1 bg-cyan-300/15 text-cyan-200 border border-cyan-300/60 hover:bg-cyan-300/25 transition whitespace-nowrap font-medium"
+            >
+              ✉ Email
+            </a>
+          </div>
         </div>
 
         <nav aria-label="Sections" className="hdr-nav" role="tablist">
@@ -826,7 +843,7 @@ function App() {
                       href="https://worldcampus.gamedu.tech/course/e7533e00-ce6f-11f1-923c-c93711ca83ed"
                       target="_blank"
                       rel="noreferrer"
-                      className="text-sm text-orange-300 border border-orange-400/50 hover:bg-orange-400/10 px-3 py-2 sm:px-2.5 sm:py-0.5 transition flex items-center gap-2"
+                      className="text-xs sm:text-sm text-orange-300 border border-orange-400/50 hover:bg-orange-400/10 px-2.5 py-1 sm:py-0.5 transition flex items-center gap-2"
                     >
                       <span className="w-1.5 h-1.5 bg-orange-400" />
                       GAMEDU Technical Instructor ↗
@@ -836,21 +853,22 @@ function App() {
                   <h1 className="orb tracking-tight text-2xl md:text-4xl font-extrabold text-white leading-tight [text-shadow:0_0_22px_rgba(0,229,255,0.35)]">
                     Carlos Madrazo, <span className="text-cyan-300">M.Sc.</span>
                   </h1>
-                  <h2 className="mt-1.5 text-lg md:text-xl font-bold text-slate-100">
+                  <h2 className="mt-1.5 text-base sm:text-lg md:text-xl font-bold text-slate-100">
                     Senior Software Engineer —{' '}
-                    <span className="text-cyan-300">High-Performance Applications & Systems Architecture</span>
+                    <span className="text-cyan-300">High-Performance Applications &amp; Systems Architecture</span>
                   </h2>
 
-                  <p className="light-copy mt-3 text-base md:text-[16.5px] text-slate-200 leading-relaxed">
+                  <p className="light-copy mt-3 text-sm sm:text-base md:text-[16.5px] text-slate-200 leading-relaxed">
                     14+ years architecting, modernizing, and profiling multi-million-line C++ codebases across Windows
                     (Steam, Epic, MS), PlayStation 5/4/Vita, XBOX Series X|S, Nintendo Switch 1 &amp; 2, and Mobile. Specialized
                     in CPU/GPU bottleneck mitigation, custom rendering pipelines, and zero-defect hardware compliance.
                   </p>
 
-                  <div className="hidden sm:flex flex-wrap items-center gap-3 mt-4 pt-3 border-t border-cyan-400/20 text-sm">
+                  {/* Full Email & LinkedIn Buttons (Now visible on mobile and desktop) */}
+                  <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mt-4 pt-3 border-t border-cyan-400/20 text-xs sm:text-sm">
                     <a
                       href="mailto:c.madrazo.pimienta@gmail.com"
-                      className="px-4 py-1.5 bg-cyan-300 text-[#02050a] font-bold hover:bg-cyan-200 transition shadow-[0_0_20px_rgba(0,229,255,0.45)]"
+                      className="px-3.5 py-1.5 bg-cyan-300 text-[#02050a] font-bold hover:bg-cyan-200 transition shadow-[0_0_20px_rgba(0,229,255,0.45)]"
                     >
                       ✉ c.madrazo.pimienta@gmail.com
                     </a>
@@ -858,7 +876,7 @@ function App() {
                       href="https://linkedin.com/in/cmadrazo"
                       target="_blank"
                       rel="noreferrer"
-                      className="px-4 py-1.5 text-cyan-200 border border-cyan-300/50 hover:bg-cyan-300/10 transition"
+                      className="px-3.5 py-1.5 text-cyan-200 border border-cyan-300/50 hover:bg-cyan-300/10 transition"
                     >
                       in/cmadrazo ↗
                     </a>
@@ -1064,57 +1082,4 @@ function App() {
             <span className="inline-block w-2 h-2 bg-cyan-300 shadow-[0_0_10px_#00E5FF] shrink-0" />
             <h2 className="orb tracking-wider text-xs font-bold uppercase text-slate-100 whitespace-nowrap">Shipped &amp; in production</h2>
             {selectedProject && (
-              <span className="inline-block text-sm text-orange-200 bg-orange-400/10 border border-orange-400/50 px-2.5 py-0.5 sm:max-w-[60ch] md:max-w-[85ch] lg:max-w-none truncate">
-                {selectedProject.title} · {selectedProject.tech}
-              </span>
-            )}
-          </div>
-
-          <div className="flex items-center gap-2 shrink-0">
-            <span className="hidden md:inline text-xs text-slate-400 mr-2">Click a card to hold it · drag or scroll to spin</span>
-            <button
-              onClick={() => boostCarousel(-22)}
-              className="orb tracking-wider px-3 py-1 text-[11px] text-slate-200 border border-cyan-400/40 hover:bg-cyan-300/10 hover:text-cyan-200 transition whitespace-nowrap"
-              aria-label="Accelerate carousel backward"
-            >
-              ‹‹ REV
-            </button>
-            <button
-              onClick={() => setIsAutoMode(!isAutoMode)}
-              className={`orb tracking-wider px-3 py-1 text-[11px] font-bold transition whitespace-nowrap border ${
-                isAutoMode 
-                  ? 'bg-orange-400/20 text-orange-200 border-orange-400/70 shadow-[0_0_10px_rgba(255,154,31,0.4)]' 
-                  : 'text-slate-200 border-cyan-400/40 hover:bg-cyan-300/10 hover:text-cyan-200'
-              }`}
-              aria-label="Toggle Auto-Focus Mode"
-            >
-              AUTO
-            </button>
-            <button
-              onClick={() => boostCarousel(22)}
-              className="orb tracking-wider px-3 py-1 text-[11px] text-slate-200 border border-cyan-400/40 hover:bg-cyan-300/10 hover:text-cyan-200 transition whitespace-nowrap"
-              aria-label="Accelerate carousel forward"
-            >
-              FWD ››
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* ==================== 4. FOOTER / LEGAL ==================== */}
-      <footer className="relative z-20 bg-[#030811] py-1 sm:py-1.5 text-center border-t border-cyan-400/10 shrink-0">
-        <p className="text-[7px] sm:text-[9.5px] text-slate-400/75 max-w-6xl mx-auto px-2 sm:px-6 leading-none tracking-wide whitespace-nowrap overflow-hidden text-ellipsis">
-          <span className="sm:hidden">
-            All game titles, trademarks &amp; artwork belong to their respective owners.
-          </span>
-          <span className="hidden sm:inline">
-            All game titles, trade names, trademarks, artwork, and associated imagery are copyright material of their respective owners. All rights reserved.
-          </span>
-        </p>
-      </footer>
-
-    </div>
-  );
-}
-
-export default App;
+              <span className="inline-block text-sm text-orange-200 bg-orange-400
