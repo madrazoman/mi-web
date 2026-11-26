@@ -728,9 +728,9 @@ function App() {
       {/* ==================== 1. TOP BAR ==================== */}
       <header className="relative z-20 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 sm:px-6 md:px-12 pt-2 sm:py-3 border-b border-cyan-400/25 bg-[#02050a]/85 backdrop-blur-md shrink-0">
         <div className="flex items-center justify-between w-full sm:w-auto gap-2 min-w-0">
-          <div className="flex items-center gap-2.5 min-w-0">
+          <div className="flex items-center gap-2 min-w-0">
             <div className="h-3 w-3 rotate-45 bg-cyan-300 shadow-[0_0_14px_#00E5FF] shrink-0" />
-            <span className="orb tracking-tight font-bold text-sm md:text-base text-white truncate">
+            <span className="orb tracking-tight font-bold text-sm md:text-base text-white whitespace-nowrap">
               Carlos Madrazo, <span className="text-cyan-300">M.Sc.</span>
             </span>
             <span className="hidden xl:inline-block text-sm text-slate-300 px-3 py-0.5 border border-cyan-400/25">
@@ -738,7 +738,7 @@ function App() {
             </span>
           </div>
 
-          {/* Mobile & Tablet Direct Contact Links (Always visible at top) */}
+          {/* Mobile & Tablet Direct Contact Links (Compact so M.Sc. always fits) */}
           <div className="flex lg:hidden items-center gap-1.5 shrink-0 text-[11px]">
             <a
               href="https://linkedin.com/in/cmadrazo"
@@ -746,7 +746,7 @@ function App() {
               rel="noreferrer"
               className="px-2 py-1 text-slate-200 border border-cyan-400/40 hover:text-cyan-300 transition whitespace-nowrap"
             >
-              in/cmadrazo ↗
+              linkedin ↗
             </a>
             <a
               href="mailto:c.madrazo.pimienta@gmail.com"
@@ -837,6 +837,24 @@ function App() {
             <div id="tabpanel-main" role="tabpanel" aria-labelledby={`tab-${activeTab}`} className="p-5 pb-7 sm:p-6 md:p-7 select-text">
               {activeTab === 'overview' && (
                 <div>
+                  {/* Contact links placed right at the top above GAMEDU Technical Instructor */}
+                  <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-3 pb-3 border-b border-cyan-400/20 text-xs sm:text-sm">
+                    <a
+                      href="mailto:c.madrazo.pimienta@gmail.com"
+                      className="px-3 py-1.5 bg-cyan-300 text-[#02050a] font-bold hover:bg-cyan-200 transition shadow-[0_0_20px_rgba(0,229,255,0.45)]"
+                    >
+                      ✉ c.madrazo.pimienta@gmail.com
+                    </a>
+                    <a
+                      href="https://linkedin.com/in/cmadrazo"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="px-3 py-1.5 text-cyan-200 border border-cyan-300/50 hover:bg-cyan-300/10 transition"
+                    >
+                      linkedin.com/in/cmadrazo ↗
+                    </a>
+                  </div>
+
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <span className="orb tracking-wider text-xs uppercase text-cyan-300 font-bold">Multi-Platform Developer</span>
                     <a
@@ -863,24 +881,6 @@ function App() {
                     (Steam, Epic, MS), PlayStation 5/4/Vita, XBOX Series X|S, Nintendo Switch 1 &amp; 2, and Mobile. Specialized
                     in CPU/GPU bottleneck mitigation, custom rendering pipelines, and zero-defect hardware compliance.
                   </p>
-
-                  {/* Full Email & LinkedIn Buttons (Now visible on mobile and desktop) */}
-                  <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mt-4 pt-3 border-t border-cyan-400/20 text-xs sm:text-sm">
-                    <a
-                      href="mailto:c.madrazo.pimienta@gmail.com"
-                      className="px-3.5 py-1.5 bg-cyan-300 text-[#02050a] font-bold hover:bg-cyan-200 transition shadow-[0_0_20px_rgba(0,229,255,0.45)]"
-                    >
-                      ✉ c.madrazo.pimienta@gmail.com
-                    </a>
-                    <a
-                      href="https://linkedin.com/in/cmadrazo"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="px-3.5 py-1.5 text-cyan-200 border border-cyan-300/50 hover:bg-cyan-300/10 transition"
-                    >
-                      in/cmadrazo ↗
-                    </a>
-                  </div>
 
                   <dl className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4 text-left">
                     {[
